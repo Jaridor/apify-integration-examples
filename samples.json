@@ -1,0 +1,710 @@
+{
+  "merge": {
+    "actor": "jaridor~dataset-merge-deduplicate-change-tracker",
+    "input": {
+      "previous": [
+        {
+          "profile": "@studio_a",
+          "Registered": true,
+          "city": "Sofia"
+        },
+        {
+          "profile": "studio_b"
+        },
+        {
+          "profile": "studio_d"
+        }
+      ],
+      "current": [
+        {
+          "profile": "https://instagram.com/studio_a/",
+          "Registered": false,
+          "city": "Plovdiv"
+        },
+        {
+          "profile": "studio_c"
+        },
+        {
+          "profile": "studio_d"
+        },
+        {
+          "profile": "@Studio_D"
+        }
+      ],
+      "keys": [
+        "profile"
+      ],
+      "preserve": [
+        "Contacted by",
+        "1st DM",
+        "2nd DM",
+        "Registered",
+        "do_not_contact"
+      ],
+      "mode": "instagram",
+      "view": "review",
+      "previousFormat": "auto",
+      "currentFormat": "auto"
+    },
+    "expected": [
+      {
+        "status": "changed",
+        "key": [
+          "studio_a"
+        ],
+        "changed": [
+          "city"
+        ],
+        "protectedConflicts": [
+          "Registered"
+        ],
+        "ignoredBlanks": [],
+        "before": {
+          "profile": "@studio_a",
+          "Registered": true,
+          "city": "Sofia"
+        },
+        "incoming": {
+          "profile": "https://instagram.com/studio_a/",
+          "Registered": false,
+          "city": "Plovdiv"
+        },
+        "proposed": {
+          "profile": "@studio_a",
+          "Registered": true,
+          "city": "Plovdiv"
+        }
+      },
+      {
+        "status": "missing",
+        "key": [
+          "studio_b"
+        ],
+        "changed": [],
+        "protectedConflicts": [],
+        "ignoredBlanks": [],
+        "before": {
+          "profile": "studio_b"
+        },
+        "incoming": null,
+        "proposed": null
+      },
+      {
+        "status": "new",
+        "key": [
+          "studio_c"
+        ],
+        "changed": [],
+        "protectedConflicts": [],
+        "ignoredBlanks": [],
+        "before": null,
+        "incoming": {
+          "profile": "studio_c"
+        },
+        "proposed": {
+          "profile": "studio_c"
+        }
+      },
+      {
+        "status": "duplicate_review",
+        "key": [
+          "studio_d"
+        ],
+        "previousCount": 1,
+        "currentCount": 2,
+        "source": "previous",
+        "rowNumber": 3,
+        "record": {
+          "profile": "studio_d"
+        },
+        "proposed": null
+      },
+      {
+        "status": "duplicate_review",
+        "key": [
+          "studio_d"
+        ],
+        "previousCount": 1,
+        "currentCount": 2,
+        "source": "current",
+        "rowNumber": 3,
+        "record": {
+          "profile": "studio_d"
+        },
+        "proposed": null
+      },
+      {
+        "status": "duplicate_review",
+        "key": [
+          "studio_d"
+        ],
+        "previousCount": 1,
+        "currentCount": 2,
+        "source": "current",
+        "rowNumber": 4,
+        "record": {
+          "profile": "@Studio_D"
+        },
+        "proposed": null
+      }
+    ]
+  },
+  "news": {
+    "actor": "jaridor~rss-news-deduplicator-for-n8n-ai-briefings",
+    "input": {
+      "items": [
+        {
+          "title": "Sofia opens new electric bus depot",
+          "url": "https://example.org/bus?utm_source=news"
+        },
+        {
+          "title": "Sofia opens new electric bus depot today",
+          "link": "https://example.net/city"
+        },
+        {
+          "title": "Another headline for the same article",
+          "url_overridden_by_dest": "https://example.org/bus"
+        },
+        {
+          "title": "Sofia opens 3 new electric bus depots",
+          "url": "https://example.com/three"
+        }
+      ],
+      "windowHours": 48,
+      "similarity": 0.72
+    },
+    "expected": [
+      {
+        "storyId": "1f60a3e135de7f7cdc21e55e",
+        "title": "Sofia opens new electric bus depot",
+        "url": "https://example.org/bus",
+        "publishedUnix": null,
+        "inputCount": 3,
+        "uniqueLinks": 2,
+        "sources": [
+          {
+            "title": "Sofia opens new electric bus depot",
+            "url": "https://example.org/bus",
+            "domain": "example.org",
+            "publishedUnix": null,
+            "match": "first",
+            "similarity": 1
+          },
+          {
+            "title": "Sofia opens new electric bus depot today",
+            "url": "https://example.net/city",
+            "domain": "example.net",
+            "publishedUnix": null,
+            "match": "headline",
+            "similarity": 0.857
+          }
+        ],
+        "linksTruncated": false
+      },
+      {
+        "storyId": "6b3cc7c7bf53bfac3a2f4d9f",
+        "title": "Sofia opens 3 new electric bus depots",
+        "url": "https://example.com/three",
+        "publishedUnix": null,
+        "inputCount": 1,
+        "uniqueLinks": 1,
+        "sources": [
+          {
+            "title": "Sofia opens 3 new electric bus depots",
+            "url": "https://example.com/three",
+            "domain": "example.com",
+            "publishedUnix": null,
+            "match": "first",
+            "similarity": 1
+          }
+        ],
+        "linksTruncated": false
+      }
+    ]
+  },
+  "video": {
+    "actor": "jaridor~video-frame-extractor-ai-vision-optimizer",
+    "input": {
+      "videoUrl": "https://developer.mozilla.org/shared-assets/videos/flower.mp4",
+      "mode": "smart",
+      "maxFrames": 12,
+      "intervalSeconds": 5,
+      "minDifference": 10,
+      "maxSide": 1280
+    },
+    "expected": [
+      {
+        "file": "frame-001.jpg",
+        "seconds": 0,
+        "frameIndex": 0,
+        "sharpness": 10.509,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "frame-002.jpg",
+        "seconds": 2.002,
+        "frameIndex": 60,
+        "sharpness": 10.819,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "frame-003.jpg",
+        "seconds": 4.5045,
+        "frameIndex": 135,
+        "sharpness": 10.798,
+        "width": 960,
+        "height": 540
+      }
+    ]
+  },
+  "keywords": {
+    "actor": "jaridor~autocomplete-keyword-monitor",
+    "input": {
+      "project": "jaridor-demo",
+      "seeds": "crm for\nbest crm for",
+      "country": "us",
+      "language": "en",
+      "minMovement": 1,
+      "branches": 2,
+      "maxQueries": 50,
+      "preview": true
+    },
+    "expected": [
+      {
+        "seed": "best crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "best crm for small business",
+        "event": "baseline",
+        "rank": 1,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "comparison",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "best crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "best crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "best crm for real estate agents",
+        "event": "baseline",
+        "rank": 2,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "comparison",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "best crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "best crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "best crm for nonprofits",
+        "event": "baseline",
+        "rank": 3,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "comparison",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "best crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "best crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "best crm for real estate",
+        "event": "baseline",
+        "rank": 4,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "comparison",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "best crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "best crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "best crm for insurance agents",
+        "event": "baseline",
+        "rank": 5,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "comparison",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "best crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "best crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "best crm for small nonprofits",
+        "event": "baseline",
+        "rank": 6,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "comparison",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "best crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "best crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "best crm for realtors",
+        "event": "baseline",
+        "rank": 7,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "comparison",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "best crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "best crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "best crm for life insurance agents",
+        "event": "baseline",
+        "rank": 8,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "comparison",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "best crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "best crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "best crm for small business free",
+        "event": "baseline",
+        "rank": 9,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "comparison",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "best crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "best crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "best crm for photographers",
+        "event": "baseline",
+        "rank": 10,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "comparison",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "best crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "crm for small business",
+        "event": "baseline",
+        "rank": 1,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "crm for real estate",
+        "event": "baseline",
+        "rank": 2,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "crm for real estate agents",
+        "event": "baseline",
+        "rank": 3,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "crm for non profits",
+        "event": "baseline",
+        "rank": 4,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "crm for insurance agents",
+        "event": "baseline",
+        "rank": 5,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "crm for contractors",
+        "event": "baseline",
+        "rank": 6,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "crm for realtors",
+        "event": "baseline",
+        "rank": 7,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "crm for business",
+        "event": "baseline",
+        "rank": 8,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "crm for sales",
+        "event": "baseline",
+        "rank": 9,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      },
+      {
+        "seed": "crm for",
+        "country": "us",
+        "language": "en",
+        "suggestion": "crm forward pe",
+        "event": "baseline",
+        "rank": 10,
+        "lastSeenRank": null,
+        "positionsUp": null,
+        "tags": "",
+        "watchMatch": "",
+        "priority": "normal",
+        "rootSeed": "crm for",
+        "parentQuery": "",
+        "method": "original",
+        "depth": 0,
+        "seedCount": 1
+      }
+    ]
+  },
+  "citations": {
+    "actor": "jaridor~ai-citation-change-monitor",
+    "input": {
+      "project": "jaridor-demo",
+      "demo": true,
+      "preview": true
+    },
+    "expected": [
+      {
+        "priority": "high",
+        "event": "baseline",
+        "query": "Which CRM works for a small sales team?",
+        "page": "https://rival.example/pricing",
+        "ownership": "competitor",
+        "domain": "rival.example",
+        "domainReads": 3,
+        "competitorGap": true,
+        "readsCiting": 2,
+        "previousReads": null,
+        "action": "Compare this competitor source with your coverage",
+        "brandMentions": 1,
+        "ownedCitations": 0,
+        "brand": "Acme",
+        "engine": "sample",
+        "route": "web",
+        "model": "sample",
+        "country": "US",
+        "language_code": "en"
+      },
+      {
+        "priority": "high",
+        "event": "baseline",
+        "query": "Which CRM works for a small sales team?",
+        "page": "https://rival.example/guide",
+        "ownership": "competitor",
+        "domain": "rival.example",
+        "domainReads": 3,
+        "competitorGap": true,
+        "readsCiting": 1,
+        "previousReads": null,
+        "action": "Compare this competitor source with your coverage",
+        "brandMentions": 1,
+        "ownedCitations": 0,
+        "brand": "Acme",
+        "engine": "sample",
+        "route": "web",
+        "model": "sample",
+        "country": "US",
+        "language_code": "en"
+      },
+      {
+        "priority": "medium",
+        "event": "baseline",
+        "query": "Which CRM works for a small sales team?",
+        "page": "https://reviews.example/crm",
+        "ownership": "other",
+        "domain": "reviews.example",
+        "domainReads": 3,
+        "competitorGap": false,
+        "readsCiting": 3,
+        "previousReads": null,
+        "action": "Review recurring source",
+        "brandMentions": 1,
+        "ownedCitations": 0,
+        "brand": "Acme",
+        "engine": "sample",
+        "route": "web",
+        "model": "sample",
+        "country": "US",
+        "language_code": "en"
+      }
+    ]
+  }
+}
