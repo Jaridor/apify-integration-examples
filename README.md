@@ -4,6 +4,8 @@
 
 Try five [Jaridor Actors](https://apify.com/jaridor) with small datasets. Start with a concrete question. Which CRM fields would change? Which articles tell the same story? Where does a competitor earn citations?
 
+**No code required.** [See a four-article example and try it in Apify](#try-four-articles-in-apify). Prefer a visual workflow? [Browse ten n8n templates](https://github.com/Jaridor/apify-n8n-workflows#choose-a-workflow).
+
 **Start offline** with Python 3.10+ or Node.js 20+. No packages, token, subscription or n8n setup required for the saved examples.
 
 ~~~bash
@@ -29,6 +31,36 @@ Replace `news` in either command with any key below. Each link opens the Actor鈥
 
 [Browse all inputs and outputs](samples.json) 路 [Python](run.py) 路 [JavaScript](run.mjs) 路 [Sheets script](Sheets.gs) 路 [Make.com recipes](MAKE.md)
 
+## Try four articles in Apify
+
+A newsletter editor has four headlines in the queue. One repeats a link with a tracking tag, another publisher covers the same event, and the last headline reports a different number of depots. The [saved results](samples.json) keep two stories.
+
+| Story | Input articles | Distinct links |
+| --- | ---: | ---: |
+| Sofia opens new electric bus depot | 3 | 2 |
+| Sofia opens 3 new electric bus depots | 1 | 1 |
+
+To try it yourself, open [RSS Feed Deduplicator](https://apify.com/jaridor/rss-news-deduplicator-for-n8n-ai-briefings) and check the current price. I maintain this Actor and earn from paid usage. All four valid articles count toward the charge, including duplicates. Platform costs may apply.
+
+1. Open the Actor鈥檚 input in Apify Console and select JSON.
+2. Copy the full block below into the input. It contains fictional articles and requires no feed credentials.
+3. Start one paid run. Open the resulting dataset and check that the story about three depots stays separate. Inspect the source links before sending the results to a summarizer.
+
+~~~json
+{
+  "items": [
+    {"title":"Sofia opens new electric bus depot","url":"https://example.org/bus?utm_source=news"},
+    {"title":"Sofia opens new electric bus depot today","link":"https://example.net/city"},
+    {"title":"Another headline for the same article","url_overridden_by_dest":"https://example.org/bus"},
+    {"title":"Sofia opens 3 new electric bus depots","url":"https://example.com/three"}
+  ],
+  "windowHours": 48,
+  "similarity": 0.72
+}
+~~~
+
+For your own briefing, replace the four items with a small batch of headlines and URLs. Check the groups before increasing the batch size. To automate this step, use the [Make.com guide](MAKE.md) or the [live API example](#run-one-live-example).
+
 ## Read your first result
 
 In the news sample, a tracking parameter and a different headline obscure a shared article. The group retains its original sources. These fields are enough to build a simple digest.
@@ -51,9 +83,9 @@ The fixtures are snapshots, not a local implementation of the Actors. They inclu
 3. To adapt a job, edit only its `input` object in a private local copy of samples.json. Keep personal data and exports out of Git. Use a unique project name before enabling history.
 
 ~~~bash
-python run.py merge --live
+python run.py news --live
 # JavaScript alternative
-node run.mjs merge --live
+node run.mjs news --live
 ~~~
 
 The [synchronous API](https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post) returns dataset rows. Look in [Apify Runs](https://console.apify.com/actors/runs) for reports and media. After a timeout, check the existing run before starting another. For HTTP 401 check the token, for 400 check the input schema, and for empty results check the selected view and budget.
