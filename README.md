@@ -17,6 +17,10 @@ python run.py news
 
 Prefer JavaScript? Run the same example with `node run.mjs news --input` and `node run.mjs news`. The first command shows the request. The second prints saved dataset rows. No Actor runs until you explicitly add `--live`.
 
+## Connect two Actors
+
+[Try three linked workflows](CONNECT.md) with Google Autocomplete V4. Turn news topics and competitor citation gaps into keyword checks, or compare US and UK suggestion ranks with Dataset Merge. Run `python connect.py markets` for an offline preview.
+
 ## Choose a workflow
 
 Replace `news` in either command with any key below. Each link opens the Actor’s input options and pricing.
