@@ -4,7 +4,23 @@
 
 Try five [Jaridor Actors](https://apify.com/jaridor) with small datasets. Start with a concrete question. Which CRM fields would change? Which articles tell the same story? Where does a competitor earn citations?
 
-**No code required.** [See a four-article example and try it in Apify](#try-four-articles-in-apify). Prefer a visual workflow? [Browse ten n8n templates](https://github.com/Jaridor/apify-n8n-workflows#choose-a-workflow).
+## Explore five saved runs
+
+[Download the interactive gallery (HTML, 2.2 MB)](https://github.com/Jaridor/apify-integration-examples/raw/refs/heads/main/Jaridor-Demos.html). Open the saved file in your browser and choose a tab. Each example includes a report or slide deck. Use the ZIP link at the bottom for the original walkthrough, frames, GIF, storyboard and reports. The samples work offline without an API token or a paid run.
+
+| Open the Actor | What to look for |
+|---|---|
+| [Video Frame Extractor](https://apify.com/jaridor/video-frame-extractor-ai-vision-optimizer) | Five slides from a 45-second walkthrough |
+| [Dataset Merge](https://apify.com/jaridor/dataset-merge-deduplicate-change-tracker) | Which CRM edits survive a merge? |
+| [RSS News Deduplicator](https://apify.com/jaridor/rss-news-deduplicator-for-n8n-ai-briefings) | Four articles become two stories |
+| [Google Autocomplete](https://apify.com/jaridor/autocomplete-keyword-monitor) | How language changes brand visibility |
+| [AI Citation Monitor](https://apify.com/jaridor/ai-citation-change-monitor) | A mention can still miss the link |
+
+The keyword example is a Google snapshot from 31 December 2026. The other examples use a recorded tutorial or synthetic data.
+
+## Run an example
+
+**No code required.** [See a four-article example and try it in Apify](#try-four-articles-in-apify). Prefer a visual workflow? [Browse the n8n templates](https://github.com/Jaridor/apify-n8n-workflows#choose-a-workflow).
 
 **Start offline** with Python 3.10+ or Node.js 20+. No packages, token, subscription or n8n setup required for the saved examples.
 
